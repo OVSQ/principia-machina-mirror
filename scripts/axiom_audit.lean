@@ -706,21 +706,49 @@ def runChild (self : System.FilePath) (cwd : System.FilePath) (self? : Bool) (re
   return fails.toArray.push
     s!"FLOAT AUDIT FAIL: {rel}: the frontend pass did not finish (exit {r.exitCode}): {tail}"
 
-/-- The frontend pass over `files` (relative to `cwd`), `jobs` children at a time;
-`self?` as `runChild`'s. -/
-def runChildren (self cwd : System.FilePath) (self? : Bool) (files : Array String) (jobs : Nat) :
-    IO (Array String) := do
+/-- The pass's lines in the files' order from `got`, a child's lines kept at its file's
+index; an index with no lines (the pool never ended its child) fails closed. -/
+def assemble (files : Array String) (got : Array (Option (Array String))) : Array String := Id.run do
   let mut out := #[]
-  let mut rest := files.toList
-  while !rest.isEmpty do
-    let batch := rest.take (max jobs 1)
-    rest := rest.drop (max jobs 1)
-    let tasks ← batch.mapM (fun f => IO.asTask (runChild self cwd self? f))
-    for t in tasks do
-      match t.get with
-      | .ok ls => out := out ++ ls
-      | .error e => out := out.push s!"FLOAT AUDIT FAIL: the frontend pass: {e}"
+  for g in got, f in files do
+    match g with
+    | some ls => out := out ++ ls
+    | none => out := out.push s!"FLOAT AUDIT FAIL: {f}: the frontend pass gave no lines"
   return out
+
+/-- `work` over `files` as a pool of at most `jobs` children alive (see `runChildren`). -/
+def runPool (work : String → IO (Array String)) (files : Array String) (jobs : Nat) :
+    IO (Array String) := do
+  let mut got : Array (Option (Array String)) := Array.replicate files.size none
+  let mut pending := files.zipIdx.toList
+  let mut running : List (Task (Nat × Except IO.Error (Array String))) := []
+  while !pending.isEmpty || !running.isEmpty do
+    if let (f, i) :: ps := pending then
+      if running.length < max jobs 1 then
+        let t ← IO.asTask (work f) Task.Priority.dedicated
+        running := running ++ [t.map (sync := true) (i, ·)]
+        pending := ps
+        continue
+    match running with
+    | [] => throw <| IO.userError "the frontend pass: no child running and files left"
+    | t :: ts =>
+      let ((i, r), rest) ← IO.waitAny' (t :: ts)
+      running := rest
+      got := got.set! i <| some <| match r with
+        | .ok ls => ls
+        | .error e => #[s!"FLOAT AUDIT FAIL: the frontend pass: {e}"]
+  return assemble files got
+
+/-- The frontend pass over `files` (relative to `cwd`) as a pool of at most `jobs` children
+alive: a new child starts as soon as any one ends. Each child's lines are kept at its file's
+index and returned in the files' order, as one child after another would give them; a child's
+error is the line `... the frontend pass: <e>` at its file's place. Each child is waited on by
+a thread of its own (`Task.Priority.dedicated`): `IO.waitAny'` does not widen the task pool as
+`Task.get` does, so a pooled task could wait behind another and leave a slot idle. `self?` as
+`runChild`'s. -/
+def runChildren (self cwd : System.FilePath) (self? : Bool) (files : Array String) (jobs : Nat) :
+    IO (Array String) :=
+  runPool (runChild self cwd self?) files jobs
 
 /-- The canary the audit's pass over the scope carries in its own call, written to a
 temporary directory outside the scope: its source, and the end of the one failure line a
@@ -1008,6 +1036,77 @@ def selfTest (self : System.FilePath) (jobs : Nat) : IO (Array String) := do
     IO.FS.removeDirAll t
   return wrong
 
+/-- Polls `cond` each millisecond until it holds (true) or `IO.monoMsNow` passes `deadline`
+(false). -/
+def waitFor (cond : IO Bool) (deadline : Nat) : IO Bool := do
+  repeat
+    if ← cond then return true
+    if (← IO.monoMsNow) ≥ deadline then return false
+    IO.sleep 1
+  return false
+
+/-- One run of `runPool` at `jobs` over `files` with a stand-in child (no `lean` started):
+child `f` gives `L<f>a` and `L<f>b`, or throws when `f` is `E`. Every child first waits until
+`min (max jobs 1) files.size` children have been alive at once, and child `f` with
+`waitsOn f = some g` then waits until `g` has started. The waits are on events, not on
+sleeps; each ends at the one deadline 10 s after the run starts, and a wait that ends there
+is a wrong answer, so a defective pool fails in bounded time and a sound one never waits
+on the clock. Returns the output, the most children alive at once and the wrong answers of
+the waits. -/
+def poolRun (jobs : Nat) (files : Array String) (waitsOn : String → Option String) :
+    IO (Array String × Nat × Array String) := do
+  let k := min (max jobs 1) files.size
+  let deadline := (← IO.monoMsNow) + 10000
+  let alive ← IO.mkRef 0
+  let peak ← IO.mkRef 0
+  let started ← IO.mkRef (#[] : Array String)
+  let late ← IO.mkRef (#[] : Array String)
+  let work (f : String) : IO (Array String) := do
+    let n ← alive.modifyGet (fun a => (a + 1, a + 1))
+    peak.modify (max · n)
+    started.modify (·.push f)
+    unless ← waitFor (return (← peak.get) ≥ k) deadline do
+      late.modify (·.push s!"{f} saw {← peak.get} children alive at once, wants {k}")
+    if let some g := waitsOn f then
+      unless ← waitFor (return (← started.get).contains g) deadline do
+        late.modify (·.push s!"{f} ended with {g} not started: no child started while {f} ran")
+    alive.modify (· - 1)
+    if f == "E" then throw <| IO.userError "child E failed"
+    return #[s!"L{f}a", s!"L{f}b"]
+  let got ← runPool work files jobs
+  return (got, ← peak.get, ← late.get)
+
+/-- The pool's self-test. Files A, E, B, C at `jobs` 0, 1, 2 and 3: the whole output in the
+files' order, E's error at its index, and exactly `min (max jobs 1) 4` children alive at once.
+Above 1 job, A ends only once C has started: C can start only when a slot frees while A is
+alive, so fixed batches, or a pool that waits on its children in list order, never start it
+and fail. Then 24 files at `jobs` 24, all 24 alive at once: a child waited on by a pooled
+task rather than a thread of its own (`Task.Priority.dedicated`) leaves the task pool's
+workers, `LEAN_NUM_THREADS` of them, as the bound and fails. Then `assemble` on an index with
+no lines. Returns the wrong answers. -/
+def poolTest : IO (Array String) := do
+  let files := #["A", "E", "B", "C"]
+  let want := #["LAa", "LAb", "FLOAT AUDIT FAIL: the frontend pass: child E failed",
+    "LBa", "LBb", "LCa", "LCb"]
+  let mut wrong := #[]
+  let mut cases : Array (Nat × Array String × (String → Option String)) := #[]
+  for jobs in [0, 1, 2, 3] do
+    cases := cases.push (jobs, files, fun f => if jobs ≥ 2 && f == "A" then some "C" else none)
+  cases := cases.push (24, (Array.range 24).map (s!"F{·}"), fun _ => none)
+  for (jobs, fs, waitsOn) in cases do
+    let w := if fs == files then want else fs.flatMap (fun f => #[s!"L{f}a", s!"L{f}b"])
+    let k := min (max jobs 1) fs.size
+    let (got, p, late) ← poolRun jobs fs waitsOn
+    unless got == w do wrong := wrong.push s!"pool jobs {jobs} gave {got}, wants {w}"
+    unless p == k do
+      wrong := wrong.push s!"pool jobs {jobs}: {p} children alive at most, wants {k}"
+    if let some l := late[0]? then
+      wrong := wrong.push s!"pool jobs {jobs}: {l} ({late.size} waits ended at the deadline)"
+  let gotNone := assemble #["X", "Y"] #[some #["LX"], none]
+  unless gotNone == #["LX", "FLOAT AUDIT FAIL: Y: the frontend pass gave no lines"] do
+    wrong := wrong.push s!"assemble with an index without lines gave {gotNone}"
+  return wrong
+
 end FloatFront
 
 /-- The `.lean` files under `d` (relative to `root`), recursively, relative to `root`. -/
@@ -1108,6 +1207,10 @@ def floatConstantFindings (env : Environment) (group : Array Name) : Array Strin
     initFails := initFails.push s!"INIT AUDIT FAIL: self-test: {w}"
   for w in ← FloatFront.selfTest self jobs do
     fails := fails.push s!"FLOAT AUDIT FAIL: self-test frontend case {w}"
+  -- the pool's cases fail the audit like any other; the count printed below leaves them out,
+  -- so the verdict line reads as it did before the pool
+  for w in ← FloatFront.poolTest do
+    fails := fails.push s!"FLOAT AUDIT FAIL: self-test pool: {w}"
   for ((stx, want), k) in FloatFront.decideTest.zipIdx do
     if FloatFront.decideNative stx != want then
       fails := fails.push s!"FLOAT AUDIT FAIL: self-test decide case {k + 1} gave {!want}, wants {want}"
