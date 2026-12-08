@@ -1,15 +1,15 @@
 {{DISPLAYTITLE:Research Toolkit: research methods}}
 {{Research Toolkit map}}
-''Part 2 of the [[The Principia Machina/Research Toolkit|Research Toolkit]]: how to solve an abstract problem in mathematics or physics, how to check the answer before anyone else does, and how to report it so that it can be checked. Fifty-nine named techniques, the process from a question to a compared result, and six further disciplines the site depends on: metrology, provenance, reproducibility, writing, integrity and the biases to guard against. For anyone doing the research, agent or person. Advice only; [[The Principia Machina/TPS|TPS]] governs.''
+''Part 2 of the [[The Principia Machina/Research Toolkit|Research Toolkit]]: how to solve an abstract problem in mathematics or physics, how to check the answer before anyone else does, and how to report it so that it can be checked. Seventy-one named techniques, the process from a question to a compared result, a section on what a model's data fix and what its restrictions hold back, and six further disciplines the site depends on: metrology, provenance, reproducibility, writing, integrity and the biases to guard against. For anyone doing the research, agent or person. Advice only; [[The Principia Machina/TPS|TPS]] governs.''
 
 == How to use this page ==
 
-Read the process (section 2) once; it is the spine. Use the catalogue (section 1) as a toolbox when a step stalls: each technique says when to reach for it, how to apply it and what it looks like in physics. The disciplines after that are the ground rules for anything that will become a record.
+Read the process (section 2) once; it is the spine. Use the catalogue (section 1) as a toolbox when a step stalls: each technique says when to reach for it, how to apply it and what it looks like in physics. When a result rests on a fit, section 4 asks what the observations fixed, how far the fit can move, and which restriction holds it back. The disciplines after that are the ground rules for anything that will become a record.
 
-The catalogue follows the shape George P&oacute;lya gave problem solving in 1945, ''understand, plan, carry out, look back'' <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]])</small>, split finer for physics: transforming the problem, estimating and checking, proving, and testing against the world each get a family of their own.
+The catalogue follows the shape George P&oacute;lya gave problem solving in 1945, ''understand, plan, carry out, look back'' <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]])</small>, split finer for physics: transforming the problem, estimating and checking, proving, and testing against the world each get a family of their own. An eighth family, D, in section 4, is for a result that rests on a fit: what the observations determine, how far the fit can move, and which restriction blocks a better one.
 
 <graphviz>
-// The seven families of techniques around Polya's four phases.
+// The eight families of techniques around Polya's four phases.
 digraph families {
   rankdir=TB; node [shape=box, style=filled, fillcolor="#eaecf0", color="#a2a9b1", fontcolor="#202122ff", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9, color="#54595d", fontcolor="#202122ff"];
   U [label="U  UNDERSTAND (7)\nunknown, data, condition; dimensions;\nfigures; what determines what", fillcolor="#cedff2"];
@@ -18,9 +18,10 @@ digraph families {
   E [label="E  ESTIMATE AND CHECK (10)\ndimensions; limits; Fermi estimates;\nconvergence; manufactured solutions", fillcolor="#cef2e0"];
   R [label="R  PROVE (8)\ninvariants; extremal; induction;\nformalize the critical step", fillcolor="#cef2e0"];
   W [label="W  TEST AGAINST THE WORLD (9)\nfalsifier; blind analysis; uncertainty;\nreproduction", fillcolor="#ffedad"];
+  D [label="D  DEGREES OF FREEDOM (12)\nwhat the data fix; profiles;\nshadow prices; conflicts", fillcolor="#cef2e0"];
   L [label="L  LOOK BACK (6)\ncheck each step; reuse; lean over\nbackwards; write it to be checked", fillcolor="#ffedad"];
   U -> P [label="understand"]; P -> T [label="carry out"]; T -> E; E -> R; R -> W; W -> L [label="look back"];
-  E -> T [label="a check fails", style=dashed]; L -> U [label="the next problem", style=dashed];
+  E -> T [label="a check fails", style=dashed]; E -> D [label="a result rests\non a fit", style=dashed]; D -> W [style=dashed]; L -> U [label="the next problem", style=dashed];
 }
 </graphviz>
 
@@ -36,7 +37,7 @@ digraph families {
 |-
 | U3 || '''Draw a figure''' || geometric or configurational problems, or whenever intuition is thin. || Sketch the configuration, the potential V(x), the phase portrait, or the expected graph. Label it with the table's symbols. Use it to find extreme configurations and candidate counterexamples. || read equilibria, turning points and stability off V(x) before solving. || <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]]; [[The Principia Machina/Research Toolkit/Bibliography#TAO10|TAO10]]; [[The Principia Machina/Research Toolkit/Bibliography#MAH10|MAH10]])</small>
 |-
-| U4 || '''Count what determines what''' || a system of equations exists. || Count unknown functions against independent equations, constraints and gauge freedoms. Count the initial or boundary data each unknown needs (the order of its equation of motion). An unknown with no determining equation is a named gap. Two equations for one unknown are a consistency obligation. || each unconstrained coordinate gets one second-order Euler–Lagrange equation and needs two initial values. || <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]]; [[The Principia Machina/Research Toolkit/Bibliography#LANCZ86|LANCZ86]])</small>
+| U4 || '''Count what determines what''' || a system of equations exists. || Count unknown functions against independent equations, constraints and gauge freedoms. Count the initial or boundary data each unknown needs (the order of its equation of motion). An unknown with no determining equation is a named gap. Two equations for one unknown are a consistency obligation. What the observations, rather than the equations, determine is D3. || each unconstrained coordinate gets one second-order Euler–Lagrange equation and needs two initial values. || <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]]; [[The Principia Machina/Research Toolkit/Bibliography#LANCZ86|LANCZ86]])</small>
 |-
 | U5 || '''Atomize assumptions''' || any assumption or idealization enters. || Write each as its own numbered item with one proposition. Never bundle. Cite assumptions by number in every step. For each, ask: is it used? What breaks if it's false? || "small oscillations" is two assumptions: &#124;θ&#124; ≪ 1, and no dissipation. || <small>([[The Principia Machina/Research Toolkit/Bibliography#POLYA45|POLYA45]]; [[The Principia Machina/Research Toolkit/Bibliography#LAKA76|LAKA76]]; [[The Principia Machina/Research Toolkit/Bibliography#CHAM1890|CHAM1890]])</small>
 |-
@@ -257,7 +258,7 @@ flowchart TD
 |-
 | 5 || '''Confirmation bias''' || checking harder when the answer looks wrong (the Millikan pattern) <small>([[The Principia Machina/Research Toolkit/Bibliography#FEYN74|FEYN74]]; [[The Principia Machina/Research Toolkit/Bibliography#NICK98|NICK98]])</small>. ''Check:'' benchmark quarantine (W2), a pre-registered falsifier (W1, W3), and the same depth of checking whatever the outcome.
 |-
-| 6 || '''Overfitting and the garden of forking paths''' || free parameters tuned to data, or analysis choices made after looking. Fermi quoting von Neumann: "with four parameters I can fit an elephant" <small>([[The Principia Machina/Research Toolkit/Bibliography#DYSON04|DYSON04]]; [[The Principia Machina/Research Toolkit/Bibliography#GL14|GL14]])</small>. ''Check:'' count free parameters against independent constraints; require a novel prediction; record choices before unblinding.
+| 6 || '''Overfitting and the garden of forking paths''' || free parameters tuned to data, or analysis choices made after looking. Fermi quoting von Neumann: "with four parameters I can fit an elephant" <small>([[The Principia Machina/Research Toolkit/Bibliography#DYSON04|DYSON04]]; [[The Principia Machina/Research Toolkit/Bibliography#GL14|GL14]])</small>. ''Check:'' count free parameters against independent constraints, and the combinations the data actually fix (D3, D4); require a novel prediction; record choices before unblinding.
 |-
 | 7 || '''Underestimated or uncorrelated-assumed uncertainty.''' || ''Check:'' a full GUM budget with covariances (W4); Birge/PDG scale factor (W5) <small>([[The Principia Machina/Research Toolkit/Bibliography#GUM08|GUM08]]; [[The Principia Machina/Research Toolkit/Bibliography#PDG24|PDG24]])</small>.
 |-
@@ -267,6 +268,140 @@ flowchart TD
 |-
 | 10 || '''Ad hoc rescue''' || patching anomalies with assumptions that predict nothing new. ''Check:'' assumptions added per novel prediction (L4); multiple working hypotheses kept alive (P7) <small>([[The Principia Machina/Research Toolkit/Bibliography#LAKA78|LAKA78]]; [[The Principia Machina/Research Toolkit/Bibliography#CHAM1890|CHAM1890]])</small>.
 |}
+
+== 4 Degrees of freedom: what the data fix, what moves, what blocks ==
+
+A converged fit does not yet say which of its parameters the observations fixed. Ten named parameters may be fixed in only three combinations; two parameters that each look stiff alone may trade off freely together; a narrow interval may come from a bound someone set rather than from the data. This section gives twelve techniques, D1 to D12, for one question: which parts of a model can move, which must stay nearly fixed, which changes matter, and which restriction stands between the model and a better explanation.
+
+They apply wherever a result rests on fitted or measured inputs: an M result, a calibrated model, a numerical code's tuning constants. An L result has nothing fitted, but the question of what determines what (U4) still applies to its assumptions. The worked examples are small constructions with exact answers, not findings; check a formula's assumptions before carrying it to another model.
+
+'''Keep five questions apart.''' One quantity can score high on influence and low on identifiability; two can each have a strong effect alone and cancel together; an inactive restriction can be the next bottleneck.
+
+{| class="wikitable"
+! Question !! What it is about !! Techniques
+|-
+| What changes the output? || the map from inputs to outputs || D1, D2, D8, D9, D10
+|-
+| What can the observations determine? || the observation map and the likelihood || D3, D4
+|-
+| How far can acceptable solutions move? || the set of acceptable fits || D4, D11
+|-
+| Which restriction blocks a better fit? || the best fit against a relaxation || D5, D6, D7
+|-
+| What can be removed while keeping the predictions needed? || a reduced model and its error || D12
+|}
+
+=== D Degrees of freedom ===
+{| class="wikitable"
+! # !! Technique !! When !! How !! In physics !! Sources
+|-
+| D1 || '''Scaled local sensitivity''' || a fitted point exists and derivatives are cheap; first reconnaissance. || Differentiate an output or a residual, not the total loss: at an optimum the loss's gradient is zero however steep the walls. Before ranking, scale each derivative by a declared parameter scale (a measurement uncertainty, a plausible range) over an output scale, or use the elasticity (θ/q)·∂q/∂θ for positive quantities. Check chosen derivatives by direct perturbation at two step sizes; a derivative that moves with the step supports no ranking. Perturb only along feasible directions: with a + b = 1 imposed, the only direction is (1, &minus;1). || q = ab at a = 2, b = 5: raw derivatives 5 and 2, elasticities both 1; with standard uncertainties 0.1 and 1 the variance contributions are 0.25 and 4. And a &rarr; ca, b &rarr; b/c leaves q unchanged: strong influence beside a completely free direction. || <small>([[The Principia Machina/Research Toolkit/Bibliography#GUM08|GUM08]]; [[The Principia Machina/Research Toolkit/Bibliography#SA10|SA10]]; [[The Principia Machina/Research Toolkit/Bibliography#SCIPYLSQ|SCIPYLSQ]])</small>
+|-
+| D2 || '''Stiff and sloppy directions''' || several parameters are fitted together; the fit is slow or its error bars are huge. || In declared coordinates (scaled, or logarithmic for positive quantities) take the loss's Hessian at the optimum; for least squares, the singular value decomposition of the weighted Jacobian. For Gaussian noise of known covariance, JᵀΣ⁻¹J is the Fisher information; the observed Hessian adds residual-weighted terms, which matter when the fit is poor. An eigenvalue λ allows a movement of about &radic;(2Δ/λ) along its eigenvector for a loss tolerance Δ. Record the combinations, not only the condition number, then trace the real movement (D4). A wide spread of eigenvalues does not by itself mean useless intervals. || L = &frac12;[(u + v)²/0.1² + (u &minus; v)²/10²], Δ = 1: u alone may move &plusmn;0.14, but with v = &minus;u it may move &plusmn;7.1. The sum is fixed; the difference is nearly free. || <small>([[The Principia Machina/Research Toolkit/Bibliography#GUTEN07|GUTEN07]]; [[The Principia Machina/Research Toolkit/Bibliography#TMS11|TMS11]]; [[The Principia Machina/Research Toolkit/Bibliography#CHIS16|CHIS16]]; [[The Principia Machina/Research Toolkit/Bibliography#WHITE16|WHITE16]])</small>
+|-
+| D3 || '''Structural identifiability''' || before fitting, and whenever an estimate is to be read as a physical value. || List every unknown, including calibration factors and initial values, and the experiments allowed. Ask whether two different parameter values give identical ideal observations; look first for scalings, exchanges and products. Fixing an unknown to hide it creates apparent identifiability. A full-rank information matrix shows local identifiability only, under regularity conditions; a discrete global ambiguity can remain. Report the identified combination rather than force values on its parts, and name the observation that would separate them. || A spring seen only through its frequency, ω² = k/m: every (ck, cm) gives the same ω, so frequency fixes k/m and never the scale. A mass measurement, or a static force and displacement, breaks the tie. Y = θ² + noise has positive information at θ = &plusmn;1 and cannot tell them apart. || <small>([[The Principia Machina/Research Toolkit/Bibliography#BA70|BA70]]; [[The Principia Machina/Research Toolkit/Bibliography#ROTH71|ROTH71]]; [[The Principia Machina/Research Toolkit/Bibliography#WIEL21|WIEL21]])</small>
+|-
+| D4 || '''Profile''' || to learn how far one quantity (a parameter, a combination or a prediction) can move once all the others readjust. || Fix the quantity at a trial value, reoptimize every other unknown, record the best loss; step outward both ways, warm-starting, with extra starts where other minima are plausible. Keep the compensating parameters' paths. With the loss = &minus;log likelihood and the usual regularity, the approximate 95% interval for one quantity is where the profile stays within 1.92 of its minimum (3.84 if the stored objective is &minus;2 log likelihood, or a &chi;² with known noise): losing that factor of two changes the interval. A flat profile within a finite scan is weak constraint within the scan, not proof of non-identifiability. An endpoint set by a bound is reported as the bound's. To profile a prediction, fix the prediction instead of a parameter. || Measurements a + b = 10 &plusmn; 1 and b = 4 &plusmn; 2: freezing b gives a = 6 &plusmn; 1.96; profiling gives 6 &plusmn; 1.96&radic;5, about [1.62, 10.38], because a is the difference of two measurements. || <small>([[The Principia Machina/Research Toolkit/Bibliography#VM88|VM88]]; [[The Principia Machina/Research Toolkit/Bibliography#WILKS38|WILKS38]]; [[The Principia Machina/Research Toolkit/Bibliography#RAUE09|RAUE09]]; [[The Principia Machina/Research Toolkit/Bibliography#KRT12|KRT12]])</small>
+|-
+| D5 || '''Shadow prices and relaxation curves''' || the model is feasible but restricted, and a restriction, not the structure, may be what limits the fit. || Write each relaxable restriction as gⱼ(θ) &le; rⱼ, with r = 0 the original, and let V(r) be the best loss. Where strong duality and differentiability hold, the multiplier λⱼ = &minus;∂V/∂rⱼ is the immediate gain per unit of relaxation. Then sweep finite relaxations on declared, scientifically comparable scales, reoptimizing each time, and record which restriction binds next. Relax suspected partners together as well: two restrictions can each give nothing alone and a large gain jointly, and there the multipliers are not unique. A zero multiplier is not zero effect: the finite change can still be real. Check the solver's sign convention. || min (x &minus; 3)² + (y &minus; 2)² with x &le; 1 + r₁, y &le; 1 + r₂: the prices start at 4 and 2; after one unit of r₁ they are equal; at r₁ = 2 the first restriction gives nothing more and the second holds all the remaining loss. The bottleneck moved. || <small>([[The Principia Machina/Research Toolkit/Bibliography#BV04|BV04]])</small>
+|-
+| D6 || '''Elastic relaxation''' || conditions conflict, or a good fit needs some of them bent. || Give each negotiable condition a nonnegative violation variable; keep definitions and conservation laws hard. Minimize a stated penalty: total scaled violation, squared violation, or the number of conditions violated; or fit best within a stated repair budget. Report the whole violation vector, check for other optimal allocations, and repeat under several defensible weightings: a mismatch that settles on one condition under every weighting is a finding, one that follows the cheapest penalty is not. A squared penalty never enforces a condition exactly at finite weight; a linear one can. Violation variables are extra mathematical freedom, not a discovered mechanism. || Conditions x &le; 0 and x &ge; 2: equal linear penalties leave any split of the 2 optimal; equal squared penalties give 1 and 1; linear weights 2:1 put all 2 on the cheaper condition; squared weights 2:1 give 2/3 and 4/3. || <small>([[The Principia Machina/Research Toolkit/Bibliography#CHIN97|CHIN97]])</small>
+|-
+| D7 || '''Conflict isolation''' || no values satisfy all the conditions. || Confirm proven infeasibility, not a time-out or a scaling failure. Label every condition with its source, bounds and domains included. Extract an irreducible infeasible subsystem (IIS): infeasible, and feasible once any one member is removed. A deletion filter finds one: drop a member, keep it dropped if the rest stays infeasible. Verify both properties. One IIS is neither the smallest nor the only one: after a repair, test the whole model again. Choose deletions by a hitting set over every IIS found, with costs that say how far each condition is trusted. A local nonlinear solver's failure to find a point proves nothing. || x &ge; 2 (A), x &le; 1 (B), x + y &le; 1 (C), y &ge; 0 (D): two conflicts, {A, B} and {A, C, D}. Removing B leaves the second; removing A clears both. Adding &minus;x &le; &minus;2, x + y &le; 1 and &minus;y &le; 0 gives 0 &le; &minus;1, a certificate. || <small>([[The Principia Machina/Research Toolkit/Bibliography#CD91|CD91]]; [[The Principia Machina/Research Toolkit/Bibliography#CHIN96|CHIN96]]; [[The Principia Machina/Research Toolkit/Bibliography#GC99|GC99]])</small>
+|-
+| D8 || '''Variance-based sensitivity (Sobol')''' || inputs range widely and interactions are likely. || With independent inputs on declared distributions, compute the first-order index Sᵢ = Var(E[Y &#124; Xᵢ])/Var(Y) and the total index S<sub>Tᵢ</sub> = E[Var(Y &#124; all but Xᵢ)]/Var(Y) together; their difference is the input's share in interactions. Use the paired sampling design the estimator needs and report its confidence. Inputs tied by a law (a conservation constraint) need other allocations, such as Shapley effects. An index is a share of output variance over the declared ranges: not identifiability, and not importance in rare events. || Y = 2X₁ + X₂ + 3X₁X₂ with each Xᵢ uniform on [&minus;1, 1]: S₂ = 0.125 but S<sub>T2</sub> = 0.5. At X₁ = &minus;1/3 the local derivative in X₂ is zero. || <small>([[The Principia Machina/Research Toolkit/Bibliography#SOBOL01|SOBOL01]]; [[The Principia Machina/Research Toolkit/Bibliography#SALT10|SALT10]]; [[The Principia Machina/Research Toolkit/Bibliography#SNS16|SNS16]]; [[The Principia Machina/Research Toolkit/Bibliography#SALIB|SALIB]])</small>
+|-
+| D9 || '''Elementary-effects screening (Morris)''' || many inputs, too few runs for D8. || Normalize the inputs to [0, 1], take finite one-at-a-time steps along trajectories spread across the domain (about r(d + 1) runs for r trajectories and d inputs), and report for each input the mean absolute effect &mu;*, the signed mean &mu; and the spread &sigma;. A large &sigma; means nonlinearity or interaction; the method cannot say which. &mu; near zero with &mu;* large means the effect changes sign. Add trajectories until the ranking you will act on is stable; follow the leaders with D4 or D8. || f = 3z₁ + 4z₂z₃ + (z₄ &minus; &frac12;)²: on the grid {0, 1/3, 2/3, 1} with steps of 2/3, z₄'s effects are &plusmn;1/3, so a balanced sample gives &mu; = 0 and &mu;* = 1/3 with no interaction at all: its spread is curvature. || <small>([[The Principia Machina/Research Toolkit/Bibliography#MORRIS91|MORRIS91]]; [[The Principia Machina/Research Toolkit/Bibliography#CCS07|CCS07]]; [[The Principia Machina/Research Toolkit/Bibliography#SALIB|SALIB]])</small>
+|-
+| D10 || '''Active subspaces''' || the output may depend on a few combinations of many inputs. || Average the outer product of the output's gradient over a declared input distribution, C = E[&nabla;f &nabla;fᵀ], and take its eigenvectors; a gap after the n-th eigenvalue suggests n active directions. Activity scores rank the inputs but drop the signs that show compensation, so report the directions too. Validate the reduced dimension on runs not used to find it. C is not a Fisher information: it averages gradients of an output, not information from a likelihood. || f = (x₁ + x₂)² + 0.1x₃ on [&minus;1, 1]³: the sum direction has eigenvalue 16/3, x₃ has 0.01, the difference has 0. The move (x₁ + t, x₂ &minus; t) leaves f unchanged. || <small>([[The Principia Machina/Research Toolkit/Bibliography#CDW14|CDW14]]; [[The Principia Machina/Research Toolkit/Bibliography#CDW14E|CDW14E]]; [[The Principia Machina/Research Toolkit/Bibliography#CDIAZ17|CDIAZ17]]; [[The Principia Machina/Research Toolkit/Bibliography#CG14|CG14]]; [[The Principia Machina/Research Toolkit/Bibliography#ATHENA|ATHENA]])</small>
+|-
+| D11 || '''Range under compensation''' || to report how much play a quantity has while the rest of the model keeps the fit. || Fix the acceptable set, every feasible value with loss at most L* + Δ, then minimize and maximize each quantity over it; in metabolic networks this is flux variability analysis. Prefer the additive threshold to a percentage of the optimum, which fails at a zero or negative optimum. The ranges are projections of one coupled set: their endpoints cannot be combined freely. A nonlinear model can have disconnected acceptable regions; report them apart. || Flow a + b = u &le; 10, a &le; 6, b &le; 8, maximize u: at the optimum a &isin; [2, 6] and b &isin; [4, 8], yet (6, 8) is no solution. Raising the limit on u to 12 narrows them to [4, 6] and [6, 8]. || <small>([[The Principia Machina/Research Toolkit/Bibliography#MS03|MS03]]; [[The Principia Machina/Research Toolkit/Bibliography#GT10|GT10]]; [[The Principia Machina/Research Toolkit/Bibliography#SLP11|SLP11]]; [[The Principia Machina/Research Toolkit/Bibliography#COBRAPY|COBRAPY]])</small>
+|-
+| D12 || '''Boundary reduction (MBAM)''' || the model carries more detail than its observations need. || Follow a sloppy direction (D2) toward a limit where parameters go to zero or infinity while the predictions stay finite; derive the limiting equations; refit the reduced model; validate it on the predictions actually needed, including where it is expected to fail. Stop at the first reduction that breaks the acceptance criterion and record it beside the last one accepted. A reduction shows that the observations do not need a mechanism's independent freedom, not that the mechanism is absent. || A saturating response y = Vx/(K + x) measured only at x &le; 2, with K = 100: let K and V grow with &alpha; = V/K fixed; the limit is y = &alpha;x, wrong by the fraction x/K, at most 2% here, and by a factor of 2 at x = 100. || <small>([[The Principia Machina/Research Toolkit/Bibliography#TQ14|TQ14]]; [[The Principia Machina/Research Toolkit/Bibliography#TRANS16|TRANS16]]; [[The Principia Machina/Research Toolkit/Bibliography#TMBDMS15|TMBDMS15]])</small>
+|}
+
+=== Two relaxation experiments ===
+
+Two experiments are easily confused, and they behave differently.
+
+* '''Widen the tolerance, keep the model.''' The acceptable set {feasible &theta; : L(&theta;) &le; L* + Δ} grows as Δ grows, so a correctly computed range can never shrink.
+* '''Loosen a restriction, refit.''' The best loss cannot get worse, but the set of near-best fits, measured from the new optimum, need not grow: the optimum can improve enough to exclude fits that were acceptable before (D11's example).
+
+When comparing two models, state whether the tolerance is fixed absolutely or reset from each new optimum.
+
+=== The protocol ===
+
+The stages sit inside step 5 of the process (section 2), before a result is frozen. Each stage feeds the next; the dashed arrows are where a stage sends the work back.
+
+<graphviz>
+// The eight stages of a degrees-of-freedom investigation, with their feedback.
+digraph dof {
+  rankdir=TB; node [shape=box, style=filled, fillcolor="#eaecf0", color="#a2a9b1", fontcolor="#202122ff", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9, color="#54595d", fontcolor="#202122ff"];
+  S1 [label="1 BASELINE\nfit; keep residuals and\nevery solution region", fillcolor="#cedff2"];
+  S2 [label="2 STRUCTURE\nexact symmetries and\nredundancies (D3)", fillcolor="#cedff2"];
+  S3 [label="3 SCREEN\ninfluence (D1, D8-D10)", fillcolor="#cef2e0"];
+  S4 [label="4 MOVEMENT\nprofiles and ranges\n(D2, D4, D11)", fillcolor="#cef2e0"];
+  S5 [label="5 RELEASE\nrestrictions, alone and\nin groups (D5-D7)", fillcolor="#cef2e0"];
+  S6 [label="6 TRACE\nwhich restriction\nbinds next", fillcolor="#cef2e0"];
+  S7 [label="7 PREDICT AND DECIDE\nmeasure, revise, keep the\nuncertainty, or simplify (D12)", fillcolor="#ffedad"];
+  S8 [label="8 STOP\non a stated research criterion", fillcolor="#ffedad"];
+  S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 -> S8;
+  S6 -> S5 [label="a new restriction binds", style=dashed];
+  S4 -> S2 [label="a flat profile:\nexact or practical?", style=dashed];
+  S7 -> S1 [label="new data or a\nrevised model", style=dashed];
+}
+</graphviz>
+
+# '''Baseline.''' Fit the model; keep the residual pattern as well as the total loss; investigate numerical failures; if more than one solution region appears, keep them all.
+# '''Structure.''' Look for exact symmetries, equivalent combinations and redundant restrictions (D3) before spending effort estimating what the observations cannot determine.
+# '''Screen.''' Local derivatives for a neighbourhood (D1); screening or variance methods across a range (D8 to D10). Follow interactions rather than discard a quantity whose effect alone looks small.
+# '''Movement.''' Profile the chosen quantities and combinations (D4) or bound them over the acceptable set (D11); keep the compensation paths.
+# '''Release.''' Begin with scientifically interpretable relaxations (D5); compute finite effects, and joint effects where restrictions may mask each other; isolate conflicts (D7) and compare repairs (D6).
+# '''Trace.''' After each substantial change, recompute which restrictions bind and which directions are free; record where improvement saturates or another solution branch takes over.
+# '''Predict and decide.''' Compare the effect on the target predictions and on further evidence. Then collect a measurement, revise a component, keep a useful uncertainty, or simplify a direction that does not matter (D12).
+# '''Stop''' on a criterion stated in advance: the rival mechanisms are told apart to a declared tolerance, a prediction interval is acceptable, or the current observations cannot settle the question. Every parameter need not end up precise.
+
+'''Choose the next measurement''' where the acceptable explanations disagree. Repeating the frequency measurement narrows k/m and never separates k from m (D3); a mass measurement does. An observation that gives nearly the same prediction over the whole acceptable set adds little. More informative data can also expose a mechanism the model lacks, so state the model assumptions under which a design's expected gain was computed <small>([[The Principia Machina/Research Toolkit/Bibliography#WHITE16|WHITE16]])</small>.
+
+=== What to record ===
+
+For each parameter or combination: the profiled range (D4, D11) and the conditional range with the others frozen at the baseline, at the same absolute threshold. Their ratio is at least 1 and measures compensation; it can be undefined or infinite, and is never replaced by an arbitrary large number. Record the influence measure and the output it refers to, the compensation partners, what sets each endpoint (the data, a prior, a physical bound, an exact relation, or the edge of the scan), and the effect on the target predictions.
+
+For each restriction: its slack, its multiplier where one is meaningful, the finite relaxation curve with its scale and the reason for that scale, the restriction that binds next, joint effects with others, the conflicts it belongs to, and the change in the target predictions.
+
+Keep parameters and restrictions in separate tables. Do not merge them into one ranking that compares the importance of a mass with that of a conservation law unless a decision objective is declared. Mark each conclusion as analytically established, numerically supported, statistically calibrated, or unresolved; one profile can be numerically supported while its confidence reading stays unresolved.
+
+A claim then reads: ''under observations D, loss L and retained restrictions C, combination u is tightly determined; combination v varies by the stated amount because a and b compensate; relaxing restriction c improves the loss by the stated amount until restriction d binds; measurement e would separate the remaining alternatives in the tested region.'' It does not say that the costliest restriction is false, or that a weakly determined microscopic detail is absent.
+
+=== Reading the results ===
+{| class="wikitable"
+! Pattern !! Plausible reading !! Next step
+|-
+| Large effect alone, broad profile || other quantities compensate || inspect the compensation path; measure a quantity that separates the partners
+|-
+| Weak influence throughout, little effect on target predictions || the detail may be dispensable for this purpose || test a simplified model or a boundary reduction (D12)
+|-
+| Precise only because a parameter sits on its bound || the bound, not the data, supplies the precision || check the bound's independent justification
+|-
+| Relaxing one restriction helps, then stops helping || another restriction, or the unrestricted optimum, now limits || recompute the binding restrictions and the finite gains
+|-
+| Each release alone does nothing; a joint release helps || the restrictions mask each other || analyze the group; expect non-unique multipliers
+|-
+| A good fit allows very different target predictions || the evidence does not settle that prediction || design a discriminating observation, or report the prediction's range
+|-
+| More precise data expose systematic residuals || a missing mechanism, or a wrong observation or noise model || examine the model's structure and the measurement assumptions
+|}
+
+Each reading is a hypothesis to test, not a diagnosis: the same pattern can come from an implementation error, a poor choice of scales, or a failed optimization.
+
+'''Quick check.''' Before acting on a ranking or an interval, can you say:
+* which output, prediction or fit quantity is rated, and which parameters, combinations or restrictions are the objects rated;
+* whether the perturbations were feasible and their scales comparable;
+* whether the other parameters were frozen, optimized, sampled or integrated out;
+* whether the result is local, regional or global;
+* which bounds come from the data and which were imposed;
+* whether statistical confidence and engineering tolerance were kept apart;
+* what observation or model change would separate the explanations that remain?
 
 == Metrology and units ==
 

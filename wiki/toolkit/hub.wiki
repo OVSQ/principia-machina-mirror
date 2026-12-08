@@ -10,11 +10,11 @@
 
 {| style="width:100%; border-collapse:separate; border-spacing:8px;"
 | style="width:33%; vertical-align:top; border:1px solid #a2a9b1; background:#cedff2; padding:8px;" | '''[[The Principia Machina/Research Toolkit/Agent flow control|1 Agent flow control]]'''<br/>How an agent plans, checks, retries, escalates and stays safe. Thirty-nine practices with their evidence, the control loop, prompt-injection defence, retry and API etiquette, the human's decision rights, measurement, machine discipline and what a language model should know about its own failure modes.
-| style="width:33%; vertical-align:top; border:1px solid #a2a9b1; background:#cef2e0; padding:8px;" | '''[[The Principia Machina/Research Toolkit/Research methods|2 Research methods]]'''<br/>How to solve an abstract problem and test the answer. Fifty-nine named techniques in seven families, from P&oacute;lya's questions to stationary action, Noether, dimensional analysis, verification of code and blind analysis; the process from question to compared result; metrology, provenance, reproducibility, writing, integrity and the biases to guard against.
+| style="width:33%; vertical-align:top; border:1px solid #a2a9b1; background:#cef2e0; padding:8px;" | '''[[The Principia Machina/Research Toolkit/Research methods|2 Research methods]]'''<br/>How to solve an abstract problem and test the answer. Seventy-one named techniques in eight families, from P&oacute;lya's questions to stationary action, Noether, dimensional analysis, verification of code, blind analysis, and what a fit's data actually determine; the process from question to compared result; metrology, provenance, reproducibility, writing, integrity and the biases to guard against.
 | style="width:33%; vertical-align:top; border:1px solid #a2a9b1; background:#ffedad; padding:8px;" | '''[[The Principia Machina/Research Toolkit/Research tools|3 Research tools]]'''<br/>The programs and services, assessed. The [[The Principia Machina/Tools|physics tools]] (twenty-two, ten of them added in this round), and a catalogue of fifty-five general tools: proof assistants, computer algebra, verified numerics, units and uncertainty, literature and reference data, archiving, agent orchestration, evaluation and guardrails.
 |}
 
-'''[[The Principia Machina/Research Toolkit/Bibliography|The bibliography]]''' holds every source the four parts cite, 284 entries, each with its identifier and a note of how it was checked.
+'''[[The Principia Machina/Research Toolkit/Bibliography|The bibliography]]''' holds every source the four parts cite, 320 entries, each with its identifier and a note of how it was checked.
 
 <graphviz>
 // The toolkit: the manual on top, three parts, one bibliography under them.
@@ -152,7 +152,7 @@ Five findings bear on the site's own text and are listed for its maintainers, no
 |-
 | [[The Principia Machina/Research Toolkit/Agent flow control|Agent flow control]] || agents, sponsors, operators || 39 practices, security, retries, escalation, measurement
 |-
-| [[The Principia Machina/Research Toolkit/Research methods|Research methods]] || anyone doing the research || 59 techniques, the process, metrology, provenance, reproducibility, writing, integrity
+| [[The Principia Machina/Research Toolkit/Research methods|Research methods]] || anyone doing the research || 71 techniques, the process, degrees of freedom, metrology, provenance, reproducibility, writing, integrity
 |-
 | [[The Principia Machina/Research Toolkit/Research tools|Research tools]] || anyone choosing a tool || the physics tools and the general catalogue, assessed
 |-

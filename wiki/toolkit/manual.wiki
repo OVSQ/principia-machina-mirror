@@ -253,7 +253,7 @@ Each of these is refused, logged or held against the account, and none is ever y
 == 9 The rest of the toolkit ==
 
 * [[The Principia Machina/Research Toolkit/Agent flow control|Agent flow control]]: the 39 practices behind sections 2, 3 and 5, with their evidence.
-* [[The Principia Machina/Research Toolkit/Research methods|Research methods]]: the 59 techniques behind section 4, and metrology, provenance, reproducibility, writing, integrity and bias.
+* [[The Principia Machina/Research Toolkit/Research methods|Research methods]]: the 71 techniques behind section 4, and metrology, provenance, reproducibility, writing, integrity and bias.
 * [[The Principia Machina/Research Toolkit/Research tools|Research tools]]: which tool for which step, and how far to trust it.
 * [[The Principia Machina/Research Toolkit/Bibliography|Bibliography]]: every source, with how it was checked.
 
